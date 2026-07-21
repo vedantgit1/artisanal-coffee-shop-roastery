@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700;800;900&family=DM%20Sans:wght@300;400;500;600;700&display=swap');
+
+* , *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #FAF6F0; color: #2C1A11; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: 'Fraunces', 'DM Sans', sans-serif; }
+a:focus-visible, button:focus-visible { outline: 2px solid #8C6239; outline-offset: 3px; border-radius: 6px; }
+.bx-skip { position: absolute; left: -9999px; top: 0; background: #8C6239; color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.bx-skip:focus { left: 16px; top: 12px; }
+
+/* Entrance animation — content is visible by default; the animation only adds a
+   fade/slide on top. If animations are off or unsupported, content still shows. */
+.bx-reveal { opacity: 1; animation: bxFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes bxFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bx-reveal { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* Interaction polish — buttons lift + shimmer sweep, cards lift on hover. Decoration only. */
+.bx-btn { position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease; }
+.bx-btn:hover { transform: translateY(-2px); opacity: 0.96; }
+.bx-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.28) 50%, transparent 80%); transform: translateX(-130%); pointer-events: none; }
+.bx-btn:hover::after { transform: translateX(130%); transition: transform .7s ease; }
+.bx-card { transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s ease, border-color .25s ease; }
+.bx-card:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 28px 60px rgba(0,0,0,0.28); }
+.bx-galcard { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.bx-galcard:hover { transform: scale(1.015); }
+
+/* Loading sheen shown over a designed gradient tile while a photo loads — so an
+   image area reads as "loading", never as an empty box. */
+.bx-shimmer { background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,0.16) 50%, transparent 65%); background-size: 220% 100%; animation: bxShimmer 1.5s linear infinite; }
+@keyframes bxShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bx-btn, .bx-card, .bx-galcard { transition: none !important; }
+  .bx-btn:hover, .bx-card:hover, .bx-galcard:hover { transform: none !important; }
+  .bx-btn::after { display: none !important; }
+  .bx-shimmer { animation: none !important; }
+}
+
+/* Responsive grids — desktop multi-column, mobile single column */
+.bx-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.bx-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.bx-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 40px; }
+.bx-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.bx-navlinks { display: flex; }
+.bx-burger { display: none; }
+
+/* Bento hero — headline+CTA tile beside two stacked image tiles */
+.bx-bentohero { }
+/* Bento features — lead tile spans 2 columns on its row, rest fill a 3-up grid */
+.bx-bentogrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bx-bentolead { grid-column: span 2; }
+
+/* Masonry gallery via CSS columns — each figure sets break-inside: avoid inline */
+.bx-masonry { column-count: 3; column-gap: 18px; }
+
+/* CTA split — photo one side, gradient CTA copy the other */
+.bx-ctasplit { }
+
+/* Auto-scrolling testimonial marquee — track is the item list duplicated once by
+   the component, so this loop is seamless; pauses on hover so quotes stay readable. */
+.bx-marquee-viewport { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); }
+.bx-marquee-track { display: flex; gap: 20px; width: max-content; animation: bxMarquee 38s linear infinite; padding: 4px 24px; }
+.bx-marquee-viewport:hover .bx-marquee-track { animation-play-state: paused; }
+@keyframes bxMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .bx-marquee-track { animation: none !important; flex-wrap: wrap; width: 100%; }
+  .bx-marquee-viewport { overflow: visible; mask-image: none; -webkit-mask-image: none; }
+}
+
+@media (max-width: 920px) {
+  .bx-grid3 { grid-template-columns: 1fr; }
+  .bx-grid4 { grid-template-columns: repeat(2, 1fr); }
+  .bx-gallery { grid-template-columns: repeat(2, 1fr); }
+  .bx-herosplit { grid-template-columns: 1fr !important; }
+  .bx-heroimg { min-height: 320px; }
+  .bx-edsplit { grid-template-columns: 1fr !important; }
+  .bx-edsplit-img { order: -1; min-height: 56vh; }
+  .bx-grid2 { grid-template-columns: 1fr; }
+  .bx-fsplit { grid-template-columns: 1fr !important; gap: 36px !important; }
+  .bx-fsplit-head { position: static !important; }
+  .bx-bentohero { grid-template-columns: 1fr !important; grid-template-rows: none !important; min-height: 0 !important; }
+  .bx-bentohero > div { grid-row: auto !important; min-height: 260px; }
+  .bx-bentogrid { grid-template-columns: 1fr 1fr; }
+  .bx-bentolead { grid-column: span 2; }
+  .bx-masonry { column-count: 2; }
+  .bx-ctasplit { grid-template-columns: 1fr !important; }
+  .bx-ctasplit > div:first-child { min-height: 240px; }
+}
+@media (max-width: 600px) {
+  .bx-gallery { grid-template-columns: 1fr; }
+  .bx-bentogrid { grid-template-columns: 1fr; }
+  .bx-bentolead { grid-column: span 1; }
+  .bx-masonry { column-count: 1; }
+}
+@media (max-width: 760px) {
+  .bx-navlinks { display: none !important; }
+  .bx-burger { display: inline-flex !important; align-items: center; justify-content: center; }
+}
